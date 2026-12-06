@@ -561,9 +561,9 @@ nav .nv-add svg{border-radius:50%;color:#171204;background:linear-gradient(145de
 .rpg-anel{position:absolute;inset:-7px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--c) 70%,transparent);animation:rpgAnel 14s linear infinite}
 .rpg-flutua{display:grid;animation:rpgFlutua 3.2s ease-in-out .8s infinite}
 .rpg-big{width:50px;height:50px;fill:none;stroke:var(--c);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--c));animation:rpgSurgir .75s cubic-bezier(.2,.9,.3,1.2) backwards}
-.rpg-altar[data-k=arqueira] .rpg-big{animation:rpgMira .6s cubic-bezier(.2,.9,.3,1) backwards}
-.rpg-altar[data-k=maga] .rpg-big{animation:rpgMagia .9s ease-out backwards}
-.rpg-altar[data-k=maga]::before{content:"✦";position:absolute;top:4px;right:12px;color:var(--c);font-size:12px;animation:rpgPisca 1.6s infinite}
+.rpg-altar[data-k=arqueira] .rpg-big,.rpg-altar[data-k=arqueiro] .rpg-big{animation:rpgMira .6s cubic-bezier(.2,.9,.3,1) backwards}
+.rpg-altar[data-k=maga] .rpg-big,.rpg-altar[data-k=mago] .rpg-big{animation:rpgMagia .9s ease-out backwards}
+.rpg-altar[data-k=maga]::before,.rpg-altar[data-k=mago]::before{content:"✦";position:absolute;top:4px;right:12px;color:var(--c);font-size:12px;animation:rpgPisca 1.6s infinite}
 .rpg-txt{display:grid;gap:4px;min-width:0}
 .rpg-txt b{font:700 1.15rem var(--serif);color:var(--c)}
 .rpg-txt span{color:var(--mut);font-size:.88rem;line-height:1.45}
@@ -623,6 +623,26 @@ tbody tr.pri td:first-child::after{content:"";position:absolute;left:0;top:8px;b
 @keyframes priBarra{0%,100%{opacity:.45;box-shadow:0 0 0 0 var(--gold)}50%{opacity:1;box-shadow:0 0 10px 1px var(--gold)}}
 .pri-tag{color:var(--gold2)}
 @media (prefers-reduced-motion: reduce){.cls,.cls-med,.cls.on,.cls.on .cls-med,.rpg-big,.rpg-flutua,.rpg-anel,.rpg-altar::after,.emo,.bl,tbody tr.pri td:first-child::after{animation:none!important;transition:none!important}}
+/* ===== plano / Pro ===== */
+.pp-st{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 6px}
+.pp-dot{width:10px;height:10px;border-radius:50%;background:var(--mut);box-shadow:0 0 0 4px color-mix(in srgb,var(--mut) 20%,transparent)}
+.pp-st.pro .pp-dot{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.pp-st.teste .pp-dot{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 25%,transparent)}
+.pp-st.pendente .pp-dot,.pp-st.fim .pp-dot{background:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 25%,transparent)}
+.pp-tabwrap{overflow-x:auto;margin:14px 0}
+.pp-tab{width:100%;border-collapse:collapse;font-size:.9rem}
+.pp-tab th,.pp-tab td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+.pp-tab .pp-c{text-align:center;width:22%}
+.pp-tab .pro{color:var(--ok);font-weight:600}
+.pp-acoes{margin-top:14px;flex-wrap:wrap}
+.pp-msg{min-height:1.2em;margin:10px 0 0;color:var(--gold2)}
+#planoPro{max-height:92vh;max-height:92dvh;overflow-y:auto;width:min(560px,calc(100vw - 24px))}
+/* ===== aviso de vencimento ===== */
+.aviso-venc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border-radius:18px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--surface));margin:0 0 18px}
+.aviso-venc b{display:block;margin-bottom:4px}
+.aviso-venc span{color:var(--mut);font-size:.88rem}
+.aviso-venc.forte{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.aviso-acoes{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -669,9 +689,9 @@ tbody tr.pri td:first-child::after{content:"";position:absolute;left:0;top:8px;b
     <p class="lg-mes">Renovação anual · equivale a R$ 2,50 por mês</p>
     <ul class="lg-ben">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sincronização em todos os aparelhos</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Backup automático no seu Google Drive</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Exportar seus dados em planilha Excel</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Uso sem limite de tempo</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Exportar e importar o arquivo de save</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Importar backup (.json) e exportar planilha Excel</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Carteira de FIIs com preço automático e previsão do próximo provento</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Projeção de saldo, cartão e metas num só lugar</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Seus dados ficam só no seu Drive</span></li>
@@ -679,6 +699,7 @@ tbody tr.pri td:first-child::after{content:"";position:absolute;left:0;top:8px;b
     <button type="button" class="btn lg-cta" data-a="assinar">Assinar por R$ 30 por ano</button>
   </div>
 </dialog>
+<dialog id="planoPro" class="painel" aria-labelledby="ppt"></dialog>
 <dialog id="priv" aria-labelledby="pvt">
   <h2 id="pvt">Termos de privacidade</h2>
   <p class="intro">Um resumo simples de como o MRA Finance trata as suas informações.</p>
@@ -687,14 +708,14 @@ tbody tr.pri td:first-child::after{content:"";position:absolute;left:0;top:8px;b
   <h3>Onde as informações ficam</h3>
   <p>No teste gratuito, tudo o que você lança é salvo só neste dispositivo e é apagado quando o tempo do teste termina. Na versão paga, é preciso entrar com o Google: os dados ficam na sua própria conta, na pasta MRA-FINANCE do seu Google Drive.</p>
   <h3>Versão paga e Google Drive</h3>
-  <p>Ao entrar com o Google, o app cria a pasta MRA-FINANCE no seu Google Drive e guarda lá todos os seus dados. O app só acessa os arquivos que ele mesmo cria, nunca o resto do seu Drive. Se você apagar a pasta, o MRA Finance é resetado. Você pode desconectar quando quiser.</p>
+  <p>Ao entrar com o Google, o app cria a pasta MRA-FINANCE no seu Google Drive e guarda lá um único arquivo de sincronização com todos os seus dados. O app só acessa os arquivos que ele mesmo cria, nunca o resto do seu Drive. Se você apagar a pasta, o MRA Finance é resetado. Você pode desconectar quando quiser.</p>
   <h3>O que não fazemos</h3>
   <ul><li>Não usamos anúncios nem ferramentas de análise ou rastreamento.</li><li>Não vendemos nem compartilhamos os seus dados.</li><li>Não lemos nem processamos os seus lançamentos.</li></ul>
   <h3>Conexões externas</h3>
   <p>Para funcionar, a página carrega fontes do Google Fonts. Na carteira de FIIs, as cotações e os proventos são consultados em serviços públicos (como o Brapi), às vezes por meio de intermediários gratuitos; nessas consultas vão apenas os códigos dos fundos, como MXRF11, nunca os seus valores.</p>
   <p>Ao escolher um idioma diferente de português ou inglês, a tradução é feita pelo Google Tradutor: o texto exibido na tela, que pode incluir as descrições dos seus lançamentos, é enviado ao Google para ser traduzido.</p>
   <h3>Backup e exclusão</h3>
-  <p>Exportar e importar o arquivo de backup está disponível somente na versão paga. Para apagar tudo, exclua a pasta MRA-FINANCE do seu Google Drive. No teste gratuito, os dados são apagados do dispositivo automaticamente quando o tempo acaba.</p>
+  <p>Exportar a planilha Excel e importar o arquivo de backup estão disponíveis somente na versão paga. A planilha é baixada para o seu aparelho e não fica guardada em nenhum servidor. Para apagar tudo, exclua a pasta MRA-FINANCE do seu Google Drive. No teste gratuito, os dados são apagados do dispositivo automaticamente quando o tempo acaba.</p>
   <div class="fim"><button type="button" class="ok" onclick="$('#priv').close()">Entendi</button></div>
 </dialog>
 <dialog id="pref" aria-labelledby="prt">
@@ -1000,6 +1021,14 @@ function insightBox() {
   return `<div class="box ins ${i.tom || ""}" role="status"${ir}><span class="ins-k">${en ? "Insight · last 30 days" : "Insight · últimos 30 dias"}</span><p>${i.txt}</p></div>`;
 }
 /* ---------- personalização de blocos: início e análises (ordem e ocultar) ---------- */
+/* aviso antes do vencimento: aparece no início nos últimos 30 dias; some por hoje ao tocar em Entendi */
+function avisoVencimento() {
+  if (!GD.on || !PAGAMENTO_API || !pagoValido()) return "";
+  const dias = Math.ceil((+lg("mra-pago-ate") - Date.now()) / 864e5);
+  if (dias > 30 || lg("mra-aviso-dia") === new Date().toDateString()) return "";
+  const titulo = dias <= 0 ? "Seu acesso Pro vence hoje" : dias === 1 ? "Seu acesso Pro vence amanhã" : "Seu acesso Pro vence em " + dias + " dias";
+  return `<div class="aviso-venc${dias <= 7 ? " forte" : ""}" role="status"><div><b>${titulo}</b><span>Renove em Plano / Pro para continuar com sincronização e backup. Validade atual: até ${new Date(+lg("mra-pago-ate")).toLocaleDateString("pt-BR")}.</span></div><div class="aviso-acoes"><button type="button" class="btn" data-a="planoPro">Renovar</button><button type="button" class="ghost" data-a="ocultaAvisoVenc">Entendi</button></div></div>`;
+}
 const ORDEM_PADRAO = { dash: ["insight", "convite", "topo", "alerta", "fiiAv", "fiiProx", "palco", "rosca", "proximos", "metas", "boas", "grafico", "venc"], analises: ["resumo", "graficos", "mes"] };
 const NOME_BLOCO = {
   dash: { insight: "Insight do mês", convite: "Instalar app", topo: "Frase e sequência", alerta: "Limites de categoria", fiiAv: "Avisos de FIIs", fiiProx: "Próximo provento", palco: "Saldo e lançamentos rápidos", rosca: "Gastos por categoria", proximos: "Saldo previsto", metas: "Metas", boas: "Sincronização", grafico: "Últimos 6 meses", venc: "A pagar" },
@@ -1061,7 +1090,7 @@ function dash() {
     insight: insightBox, convite, topo, alerta: alertaLimite, fiiAv: fiiAvisos, fiiProx: fiiProxMini,
     palco: () => palco, rosca, proximos, metas: metasBox, boas, grafico: graficoSeis, venc: () => venc
   };
-  return `${cab}${blocosDe("dash", B)}`;
+  return `${cab}${avisoVencimento()}${blocosDe("dash", B)}`;
 }
 
 function fOk(l, tp) {
@@ -1137,33 +1166,48 @@ function arrastoBox() {
 }
 const arrastoDica = tp => { const p = ladoPagar(), o = p === "direita" ? "esquerda" : "direita"; return `<p class="arr-dica">Arraste uma linha para a ${p} para ${tp === "D" ? "marcar como paga" : "marcar como recebida"}, ou para a ${o} para priorizar.</p>`; };
 function backupBox() {
-  const ult = +lg("mra-bkp") || 0, quando = ult ? new Date(ult).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "ainda não";
   return GD.on
-    ? `<div class="box"><h2>Backup</h2><p class="sub">Uma cópia completa dos seus dados é salva na pasta MRA-FINANCE do seu Google Drive. Uma cópia automática é feita a cada 24 horas, e as 10 últimas ficam guardadas.</p><p class="sub">Última cópia no Drive: <b>${quando}</b></p><div class="tools"><button class="btn" data-a="copiaDrive"${GD.bkp ? " disabled" : ""}>${GD.bkp ? "Salvando cópia…" : "Salvar cópia no Drive agora"}</button><button class="ghost" data-a="exp">Baixar arquivo de backup</button><button class="ghost" data-a="imp">Importar backup</button></div></div>`
-    : `<div class="box"><h2>Backup</h2><p class="sub">Exportar e importar o arquivo de save é exclusivo da versão paga, com login no Google.</p><div class="tools"><button class="btn" disabled style="opacity:.5;cursor:not-allowed">Exportar backup</button><button class="ghost" disabled style="opacity:.5;cursor:not-allowed">Importar backup</button></div></div>`;
+    ? `<div class="box"><h2>Exportar dados</h2><p class="sub">Baixe seus dados em uma planilha Excel (.xlsx), salva direto no seu aparelho. A planilha tem lançamentos, recorrências, categorias e contas.</p><div class="tools"><button class="btn" data-a="exp">Exportar planilha Excel</button><button class="ghost" data-a="imp">Importar backup (.json)</button></div></div>`
+    : `<div class="box"><h2>Exportar dados</h2><p class="sub">Exportar a planilha Excel é exclusivo da versão paga, com login no Google.</p><div class="tools"><button class="btn" disabled style="opacity:.5;cursor:not-allowed">Exportar planilha Excel</button><button class="ghost" disabled style="opacity:.5;cursor:not-allowed">Importar backup (.json)</button></div></div>`;
 }
-async function copiaDrive(auto) {
-  if (!GD.on) return auto ? null : soPago();
-  if (GD.bkp) return;
-  GD.bkp = true; if (V.tela === "cadastros") render();
-  try {
-    const p = await achaPasta(), nome = "MRA-FINANCE backup " + new Date().toISOString().slice(0, 16).replace("T", " ").replace(":", "h") + ".json", b = "mra" + Date.now();
-    const corpo = "--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify({ name: nome, parents: [p], mimeType: "application/json" }) + "\r\n--" + b + "\r\nContent-Type: application/json\r\n\r\n" + JSON.stringify(S) + "\r\n--" + b + "--";
-    await gd("/upload/drive/v3/files?uploadType=multipart&fields=id", { method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + b }, body: corpo });
-    sv("mra-bkp", String(Date.now()));
-    const q = encodeURIComponent("name contains 'MRA-FINANCE backup' and '" + p + "' in parents and trashed=false");
-    const j = await (await gd("/drive/v3/files?fields=files(id,createdTime)&orderBy=createdTime%20desc&pageSize=100&q=" + q)).json();
-    for (const f of (j.files || []).slice(10)) await gd("/drive/v3/files/" + f.id, { method: "DELETE" });
-    if (!auto) aviso("Cópia salva no Google Drive");
-  } catch (e) { if (!auto) alert(amigavel(e.message)); }
-  GD.bkp = false; if (V.tela === "cadastros") render();
+/* ---------- exportar: planilha Excel baixada no aparelho (sem Drive) ---------- */
+function carregaXLSX() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = () => res();
+    s.onerror = () => { s.remove(); rej(new Error("xlsx")); };
+    document.head.appendChild(s);
+  });
+}
+async function exportaExcel() {
+  if (!GD.on) return soPago();
+  try { await carregaXLSX(); }
+  catch (e) { alert("Para gerar a planilha é preciso de internet na primeira vez. Conecte-se e tente de novo."); return; }
+  const X = window.XLSX, nomeCat = id => (S.cats.find(c => c.id === id) || {}).nome || "", nomeConta = id => (S.contas.find(c => c.id === id) || {}).nome || "";
+  const lanc = S.tx.slice().sort((a, b) => a.data.localeCompare(b.data) || a.id - b.id).map(l => ({
+    Data: l.data, Tipo: l.tr ? "Transferência" : l.tipo === "R" ? "Receita" : "Despesa", Descrição: l.desc,
+    Categoria: nomeCat(l.cat), Conta: nomeConta(l.conta), Valor: l.valor,
+    Situação: l.pago ? (l.tipo === "R" ? "Recebida" : "Paga") : (l.tipo === "R" ? "A receber" : "Pendente"),
+    Parcela: l.nt ? l.np + "/" + l.nt : "", Recorrente: l.rec ? "Sim" : ""
+  }));
+  const recs = S.rec.map(r => ({ Descrição: r.desc, Tipo: r.tipo === "R" ? "Receita" : "Despesa", Categoria: nomeCat(r.cat), Valor: r.valor, Início: r.ini, Fim: r.fim || "sem fim" }));
+  const cats = S.cats.map(c => ({ Nome: c.nome, Tipo: c.tipo === "R" ? "Receita" : "Despesa", Ícone: c.ico, "Limite mensal": c.limite || "" }));
+  const contas = S.contas.map(c => ({ Nome: c.nome, Tipo: c.tipo === "cartao" ? "Cartão de crédito" : "Conta", "Saldo inicial": c.ini || 0, "Dia de fechamento": c.fech || "", "Dia de vencimento": c.venc || "", Arquivada: c.arquivada ? "Sim" : "" }));
+  const wb = X.utils.book_new();
+  [["Lançamentos", lanc], ["Recorrentes", recs], ["Categorias", cats], ["Contas", contas]].forEach(([n, rows]) => {
+    X.utils.book_append_sheet(wb, X.utils.json_to_sheet(rows.length ? rows : [{ Aviso: "Sem registros" }]), n);
+  });
+  X.writeFile(wb, "MRA FINANCE " + hoje() + ".xlsx");
+  aviso("Planilha exportada");
 }
 function cad() {
   const lista = tp => S.cats.filter(c => c.tipo === tp).map(c => `<div class="li"><i class="dot" style="background:${c.cor}33;color:${c.cor}">${esc(c.ico)}</i><span class="nm notranslate" translate="no">${esc(c.nome)}</span><span class="act"><button data-a="editcat" data-id="${c.id}" aria-label="Editar">${I.editar}</button><button data-a="delcat" data-id="${c.id}" aria-label="Excluir">${I.excluir}</button></span></div>`).join("") || `<div class="vazio">Nenhuma categoria.</div>`;
   const cts = S.contas.map(c => `<div class="li"><i class="dot" style="background:#c9a96a33">${c.tipo === "cartao" ? "💳" : "🏦"}</i><span class="nm">${esc(c.nome)}${c.arquivada ? '<span class="tag">Arquivada</span>' : ""}${contaInfo(c)}</span><span class="act"><button data-a="arqconta" data-id="${c.id}" aria-label="${c.arquivada ? "Reativar" : "Arquivar"}" title="${c.arquivada ? "Reativar" : "Arquivar"}">${I.arquivo}</button><button data-a="editconta" data-id="${c.id}" aria-label="Editar">${I.editar}</button><button data-a="delconta" data-id="${c.id}" aria-label="Excluir">${I.excluir}</button></span></div>`).join("");
   return `<h1>Cadastros</h1><p class="sub">Categorias, contas e backup dos seus dados.</p>
   <div class="cols">
-  ${driveBox()}
+  ${planoBox()}${driveBox()}
   <div class="box"><h2>Categorias de despesa</h2>${lista("D")}<div class="tools" style="margin:14px 0 0"><button class="ghost" data-a="novacat" data-t="D">+ Nova categoria</button></div></div>
   <div class="box"><h2>Categorias de receita</h2>${lista("R")}<div class="tools" style="margin:14px 0 0"><button class="ghost" data-a="novacat" data-t="R">+ Nova categoria</button></div></div>
   <div class="box"><h2>Contas e cartões</h2>${cts}<div class="tools" style="margin:14px 0 0"><button class="ghost" data-a="novaconta">+ Nova conta</button><button class="ghost" data-a="transferir">Transferir entre contas</button></div></div>
@@ -1603,7 +1647,7 @@ async function sync() {
         break;
       } catch (e) { if (e.st === 404 && !i) { GD.fid = ""; sv("mra-fid", ""); continue; } throw e; }
     }
-    GD.est = "ok"; GD.msg = ""; GD.quando = new Date(); if (Date.now() - (+lg("mra-bkp") || 0) > 864e5) copiaDrive(true);
+    GD.est = "ok"; GD.msg = ""; GD.quando = new Date();
   } catch (e) { GD.est = /expirada|popup|login|cancel|access|denied|closed/i.test(e.message) ? "reconectar" : "erro"; GD.msg = e.message; }
   GD.busy = false; stat();
   if (GD.again) { GD.again = false; agendar(); }
@@ -1620,7 +1664,7 @@ const amigavel = m => /sem internet/.test(m) ? "Você está sem internet. Seus d
 /* link de pagamento do acesso completo (Pix, Mercado Pago, Hotmart, Stripe...). Vazio: o botão cai no login do Google */
 const ASSINAR_URL = ""; /* link de pagamento do plano (Pix, InfinitePay, Mercado Pago...). Vazio: o botão só leva à entrada */
 /* confirmação de pagamento: um endereço seu (Apps Script, Supabase, Firebase...) que recebe {token} por POST e responde {"pago": true, "ate": <ms>} se a conta do Google tem assinatura ativa. Vazio = verificação desligada (só para testes). */
-const PAGAMENTO_API = "";
+const PAGAMENTO_API = ""; /* COLE AQUI a URL /exec do Apps Script antes de publicar. Vazio = qualquer conta Google recebe o Pro */
 const pagoValido = () => +lg("mra-pago-ate") > Date.now();
 async function verificaPagamento() {
   if (!PAGAMENTO_API || pagoValido()) return true;
@@ -1637,8 +1681,8 @@ let planoVisto = false;
 const tempoTrial = () => { const t = Math.max(0, Math.ceil(trialResta() / 1000)); return p2(Math.floor(t / 60)) + ":" + p2(t % 60); };
 function abrePlano(manual) { const d = $("#plano"); if (!d || d.open) return; planoVisto = true; d.dataset.man = manual ? "1" : ""; d.showModal(); }
 /* clicar em assinar leva à página inicial (a tela de entrada) */
-function assinar() {
-  if (ASSINAR_URL) window.open(ASSINAR_URL, "_blank", "noopener");
+async function assinar() {
+  ppTexto = ""; ppLink = ""; const pp = $("#planoPro"); if (pp && !pp.open) { desenhaPlanoPro(); pp.showModal(); } iniciaAssinatura();
   const d = $("#plano"); if (d && d.open) d.close();
   const L = $("#login"); if (L) L.scrollTop = 0;
   scrollTo({ top: 0, behavior: "instant" });
@@ -1897,10 +1941,10 @@ const PASSOS = [
   [".li", "Limite por categoria", "Em <b>Ajustes</b>, defina um limite mensal para cada categoria de despesa. A tela inicial avisa quando você passar dele.", "cadastros", "plan"],
   ["nav", "O menu do seu jeito", "Em <b>Ajustes › Ordem do menu</b>, use as setas para mudar a ordem dos botões. A ordem padrão já é a mais prática.", "cadastros", "personal"],
   ["", "Início personalizável", "Na tela inicial, toque em <b>Personalizar início</b> para mudar a ordem dos blocos (saldo, gráficos, a pagar…) ou ocultar os que você não usa.", "dashboard", "personal"],
-  [".swatches", "Seu personagem", "Em <b>Ajustes › Aparência</b>, toque em um personagem para ver a prévia com animação. A <b>Rainha</b> deixa você escolher a cor da interface. Só salva quando você toca em <b>Usar</b>.", "cadastros", "personal"],
+  [".swatches", "Seu personagem", "Em <b>Ajustes › Aparência</b>, toque em um personagem para ver a prévia com animação. O <b>Rei</b> e a <b>Rainha</b> deixam você escolher a cor da interface. Só salva quando você toca em <b>Usar</b>.", "cadastros", "personal"],
   ["#tmb", "Modo escuro e claro", "Este botão troca rapidinho entre o tema <b>escuro</b> e o <b>claro</b>. O app abre sempre no escuro.", "dashboard", "personal"],
   ["#st", "Sincronização", "A bolinha mostra o estado: <b>verde</b> = tudo salvo no Google Drive, <b>amarelo</b> = sincronizando, <b>vermelho</b> = pendente.", "dashboard", "ajustes"],
-  ["", "Backup", "Em <b>Ajustes › Backup</b>, salve uma cópia dos seus dados no Google Drive quando quiser. Uma cópia automática também é feita todo dia.", "cadastros", "ajustes"],
+  ["", "Exportar dados", "Em <b>Ajustes › Exportar dados</b>, baixe seus dados em uma planilha Excel direto para o seu aparelho.", "cadastros", "ajustes"],
   ["#idi", "Idioma e moeda", "Escolha o idioma do app (qualquer um) e a moeda em que seus valores aparecem.", "dashboard", "ajustes"],
   [".eye, .olho-m", "Modo discreto", "Borra os valores na tela. Útil quando alguém está olhando.", "dashboard", "ajustes"],
   ["", "Instalar no celular", "Em <b>Ajustes › Instalar app</b>, crie um atalho na tela inicial do Android ou do iPhone, para abrir como um aplicativo.", "cadastros", "ajustes"],
@@ -1926,10 +1970,10 @@ const PASSOS_EN = [
   [".li", "Category limit", "In <b>Settings</b>, set a monthly limit for each expense category. The home screen warns you when you go over it.", "cadastros", "plan"],
   ["nav", "The menu your way", "In <b>Settings › Menu order</b>, use the arrows to change the order of the buttons. The default order is already the most practical.", "cadastros", "personal"],
   ["", "Customizable home", "On the home screen, tap <b>Customize home</b> to change the order of the blocks (balance, charts, to pay…) or hide the ones you don't use.", "dashboard", "personal"],
-  [".swatches", "Your character", "In <b>Settings › Appearance</b>, tap a character to preview it with its animation. The <b>Queen</b> lets you choose the interface color. It only saves when you tap <b>Use</b>.", "cadastros", "personal"],
+  [".swatches", "Your character", "In <b>Settings › Appearance</b>, tap a character to preview it with its animation. The <b>King</b> and <b>Queen</b> let you choose the interface color. It only saves when you tap <b>Use</b>.", "cadastros", "personal"],
   ["#tmb", "Dark and light mode", "This button quickly switches between the <b>dark</b> and <b>light</b> themes. The app always opens in dark.", "dashboard", "personal"],
   ["#st", "Sync", "The dot shows the status: <b>green</b> = everything saved to Google Drive, <b>yellow</b> = syncing, <b>red</b> = pending.", "dashboard", "ajustes"],
-  ["", "Backup", "In <b>Settings › Backup</b>, save a copy of your data to Google Drive whenever you want. An automatic copy is also made every day.", "cadastros", "ajustes"],
+  ["", "Export data", "In <b>Settings › Export data</b>, download your data as an Excel spreadsheet straight to your device.", "cadastros", "ajustes"],
   ["#idi", "Language and currency", "Pick the app's language (any language) and the currency your amounts are shown in.", "dashboard", "ajustes"],
   [".eye, .olho-m", "Discreet mode", "Blurs the amounts on screen. Handy when someone is looking.", "dashboard", "ajustes"],
   ["", "Install on your phone", "In <b>Settings › Install app</b>, add a shortcut to your Android or iPhone home screen, so it opens like an app.", "cadastros", "ajustes"],
@@ -1983,17 +2027,21 @@ function graficoSeis() {
 /* ---------- aparência ---------- */
 /* personagens: [nome, cor, descrição, chave]. A prévia muda a cor da tela na hora; só é salva ao tocar em Usar */
 const RPG = [
+  ["Rei", "#d6b97b", "Governa o patrimônio com visão de longo prazo.", "rei"],
   ["Rainha", "#d6b97b", "Escolha a cor da sua interface do seu jeito.", "rainha"],
+  ["Arqueiro", "#6fcfa5", "Mira certa em cada gasto.", "arqueiro"],
   ["Arqueira", "#6fcfa5", "Mira certa em cada gasto.", "arqueira"],
+  ["Mago", "#b99be0", "Transforma números em estratégia.", "mago"],
   ["Maga", "#b99be0", "Transforma números em estratégia.", "maga"]
 ];
-const RPG_ICO = {
-  rainha: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>',
-  arqueira: '<path d="M6 4c8 2 8 14 0 16"/><path d="M6 4v16"/><path d="M3 12h17M16.5 8.5L20 12l-3.5 3.5"/>',
-  maga: '<path d="M12 3l5.5 13h-11z"/><path d="M3.5 19h17"/><path d="M11 10h.01M13.5 13h.01M10 14h.01"/>'
-};
+const ICO_COROA = '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/>';
+const ICO_ARCO = '<path d="M6 4c8 2 8 14 0 16"/><path d="M6 4v16"/><path d="M3 12h17M16.5 8.5L20 12l-3.5 3.5"/>';
+const ICO_CHAPEU = '<path d="M12 3l5.5 13h-11z"/><path d="M3.5 19h17"/><path d="M11 10h.01M13.5 13h.01M10 14h.01"/>';
+const RPG_ICO = { rei: ICO_COROA, rainha: ICO_COROA, arqueiro: ICO_ARCO, arqueira: ICO_ARCO, mago: ICO_CHAPEU, maga: ICO_CHAPEU };
+/* Rei e Rainha escolhem a cor da interface; os demais têm cor fixa */
+const PERSONALIZA = k => k === "rei" || k === "rainha";
 let previa = null;
-const corRainha = () => lg("mra-cor-rainha") || "#d6b97b";
+const corLivre = k => lg("mra-cor-" + k) || (k === "rainha" ? lg("mra-cor-rainha") : "") || "#d6b97b";
 /* o que vale agora: a prévia, se houver, ou o personagem salvo */
 const estado = () => {
   if (previa) return previa;
@@ -2002,15 +2050,15 @@ const estado = () => {
 };
 function escolhePrevia(k) {
   const p = RPG.find(c => c[3] === k) || RPG[0];
-  previa = { k: p[3], c: p[3] === "rainha" ? (previa && previa.k === "rainha" ? previa.c : corRainha()) : p[1] };
+  previa = { k: p[3], c: PERSONALIZA(p[3]) ? (previa && previa.k === p[3] ? previa.c : corLivre(p[3])) : p[1] };
   aplicaTema();
 }
 const fichaRPG = e => {
   const p = RPG.find(c => c[3] === e.k) || RPG[0];
-  return `<div class="rpg-ficha" data-k="${e.k}" style="--c:${e.c}"><div class="rpg-altar" data-k="${e.k}"><span class="rpg-anel"></span><span class="rpg-flutua"><svg class="rpg-big" viewBox="0 0 24 24" aria-hidden="true">${RPG_ICO[e.k]}</svg></span></div><div class="rpg-txt"><b>${p[0]}</b><span>${p[2]}</span>${e.k === "rainha" ? `<label class="rpg-cor">Cor da sua interface<input type="color" id="corRainha" value="${e.c}"></label>` : ""}</div></div>`;
+  return `<div class="rpg-ficha" data-k="${e.k}" style="--c:${e.c}"><div class="rpg-altar" data-k="${e.k}"><span class="rpg-anel"></span><span class="rpg-flutua"><svg class="rpg-big" viewBox="0 0 24 24" aria-hidden="true">${RPG_ICO[e.k]}</svg></span></div><div class="rpg-txt"><b>${p[0]}</b><span>${p[2]}</span>${PERSONALIZA(e.k) ? `<label class="rpg-cor">Cor da sua interface<input type="color" id="corLivre" data-k="${e.k}" value="${e.c}"></label>` : ""}</div></div>`;
 };
 const cartoesRPG = e => RPG.map(([n, cor, , k]) => {
-  const c = k !== "rainha" ? cor : e.k === "rainha" ? e.c : corRainha();
+  const c = PERSONALIZA(k) ? (e.k === k ? e.c : corLivre(k)) : cor;
   return `<button type="button" class="cls ${e.k === k ? "on" : ""}" data-a="previa" data-k="${k}" style="--c:${c}" aria-pressed="${e.k === k}" aria-label="${n}"><span class="cls-med"><svg viewBox="0 0 24 24" aria-hidden="true">${RPG_ICO[k]}</svg></span><span class="cls-n">${n}</span></button>`;
 }).join("");
 const rpgArea = e => `<div class="rpg-area"><div class="swatches rpg">${cartoesRPG(e)}</div>${fichaRPG(e)}</div>`;
@@ -2030,14 +2078,15 @@ function aparencia() {
   const nomeE = (RPG.find(c => c[3] === e.k) || RPG[0])[0];
   return `<div class="box"><h2>Aparência</h2><div class="seg">${seg}</div><h3 class="cls-h">Seu personagem</h3><p class="sub" style="margin:0 0 12px;font-size:.8rem">Toque em um personagem para ver a prévia com animação. A cor só é salva quando você toca em Usar.</p>${rpgArea(e)}${previa ? `<div class="tools" style="margin-top:14px"><button class="btn" data-a="usarPers">Usar ${nomeE}</button><button class="ghost" data-a="cancPrevia">Cancelar prévia</button></div>` : ""}<p class="sub" style="margin:12px 0 0;font-size:.8rem">Tema e personagem ficam salvos neste dispositivo.</p></div>`;
 }
-/* arrastar o seletor de cor da Rainha atualiza a prévia sem recriar a tela */
+/* arrastar o seletor de cor do Rei ou da Rainha atualiza a prévia sem recriar a tela */
 document.addEventListener("input", e => {
-  if (e.target.id !== "corRainha") return;
-  const c = e.target.value; previa = { k: "rainha", c }; aplicaTema();
-  document.querySelectorAll('.rpg-area [data-k="rainha"]').forEach(x => x.style.setProperty("--c", c));
+  if (e.target.id !== "corLivre") return;
+  const k = e.target.dataset.k, c = e.target.value; previa = { k, c }; aplicaTema();
+  document.querySelectorAll('.rpg-area [data-k="' + k + '"]').forEach(x => x.style.setProperty("--c", c));
 });
 /* ---------- idioma ---------- */
 const EN = {
+  "Exportar dados": "Export data", "Exportar planilha Excel": "Export Excel spreadsheet", "Importar backup (.json)": "Import backup (.json)", "Baixe seus dados em uma planilha Excel (.xlsx), salva direto no seu aparelho. A planilha tem lançamentos, recorrências, categorias e contas.": "Download your data as an Excel spreadsheet (.xlsx), saved straight to your device. It includes entries, recurring bills, categories and accounts.",
   "Início": "Home", "Despesas": "Expenses", "Receitas": "Income", "Recorrentes": "Recurring", "Análises": "Analysis", "Mascote": "Mascot", "Cadastros": "Settings",
   "Visão geral": "Overview", "Seu patrimônio líquido em movimento.": "Your net worth in motion.", "Saldo atual": "Current balance", "Resultado do mês": "Month result",
   "Cartão de crédito": "Credit card", "Despesas por categoria": "Expenses by category", "A pagar": "To pay", "Pendentes": "Pending", "Pagas": "Paid",
@@ -2165,7 +2214,7 @@ const EN_FII = {
  "O que você fez fica guardado neste aparelho.": "What you did stays saved on this device.",
  "Acesso completo": "Full access", "/ano": "/year", "Equivale a R$ 2,50 por mês": "That's R$ 2.50 per month",
  "Sincronização em todos os aparelhos": "Sync across all your devices",
- "Backup automático no seu Google Drive": "Automatic backup to your Google Drive",
+ "Exportar seus dados em planilha Excel": "Export your data as an Excel spreadsheet",
  "Uso sem limite de tempo": "Unlimited usage time",
  "Carteira de FIIs com preço automático e previsão do próximo provento": "FII portfolio with automatic prices and next dividend forecast",
  "Projeção de saldo, cartão e metas num só lugar": "Balance projection, card and goals in one place",
@@ -2239,11 +2288,11 @@ Object.entries({
   "Todos os dados ficam na sua conta. Se você apagar a pasta, o MRA Finance é resetado.": "All your data stays in your account. If you delete the folder, MRA Finance resets.",
   "No teste gratuito, tudo o que você lança é salvo só neste dispositivo e é apagado quando o tempo do teste termina. Na versão paga, é preciso entrar com o Google: os dados ficam na sua própria conta, na pasta MRA-FINANCE do seu Google Drive.": "In the free trial, everything you enter is saved only on this device and is erased when the trial time ends. On the paid plan you must sign in with Google: your data stays in your own account, in the MRA-FINANCE folder of your Google Drive.",
   "Versão paga e Google Drive": "Paid plan and Google Drive",
-  "Ao entrar com o Google, o app cria a pasta MRA-FINANCE no seu Google Drive e guarda lá todos os seus dados. O app só acessa os arquivos que ele mesmo cria, nunca o resto do seu Drive. Se você apagar a pasta, o MRA Finance é resetado. Você pode desconectar quando quiser.": "When you sign in with Google, the app creates the MRA-FINANCE folder in your Google Drive and keeps all your data there. The app only accesses files it creates itself, never the rest of your Drive. If you delete the folder, MRA Finance resets. You can disconnect whenever you want.",
-  "Exportar e importar o arquivo de backup está disponível somente na versão paga. Para apagar tudo, exclua a pasta MRA-FINANCE do seu Google Drive. No teste gratuito, os dados são apagados do dispositivo automaticamente quando o tempo acaba.": "Exporting and importing the backup file is available only on the paid plan. To erase everything, delete the MRA-FINANCE folder from your Google Drive. In the free trial, data is erased from the device automatically when the time runs out.",
+  "Ao entrar com o Google, o app cria a pasta MRA-FINANCE no seu Google Drive e guarda lá um único arquivo de sincronização com todos os seus dados. O app só acessa os arquivos que ele mesmo cria, nunca o resto do seu Drive. Se você apagar a pasta, o MRA Finance é resetado. Você pode desconectar quando quiser.": "When you sign in with Google, the app creates the MRA-FINANCE folder in your Google Drive and keeps a single sync file with all your data there. The app only accesses files it creates itself, never the rest of your Drive. If you delete the folder, MRA Finance resets. You can disconnect whenever you want.",
+  "Exportar a planilha Excel e importar o arquivo de backup estão disponíveis somente na versão paga. A planilha é baixada para o seu aparelho e não fica guardada em nenhum servidor. Para apagar tudo, exclua a pasta MRA-FINANCE do seu Google Drive. No teste gratuito, os dados são apagados do dispositivo automaticamente quando o tempo acaba.": "Exporting the Excel spreadsheet and importing the backup file are available only on the paid plan. The spreadsheet is downloaded to your device and is not kept on any server. To erase everything, delete the MRA-FINANCE folder from your Google Drive. On the free trial, data is erased from the device automatically when time runs out.",
   "Seus lançamentos do teste foram apagados deste dispositivo. Assine e entre com o Google para guardar tudo na sua conta.": "Your trial entries were erased from this device. Subscribe and sign in with Google to keep everything in your account.",
-  "Exportar e importar o arquivo de save": "Export and import your save file",
-  "Exportar e importar o arquivo de save é exclusivo da versão paga, com login no Google.": "Exporting and importing the save file is exclusive to the paid plan, with Google sign-in.",
+  "Importar backup (.json) e exportar planilha Excel": "Import backup (.json) and export Excel spreadsheet",
+  "Exportar a planilha Excel é exclusivo da versão paga, com login no Google.": "Exporting the Excel spreadsheet is available on the paid plan only, with Google sign-in.",
   "Seu personagem": "Your character",
   "Tema e personagem ficam salvos neste dispositivo.": "Theme and character are saved on this device.",
   "Escolha seu personagem": "Choose your character",
@@ -2445,7 +2494,7 @@ document.addEventListener("click", e => {
   else if (a === "tema") { sv("mra-tema", b.dataset.c); aplicaTema(); render(); }
   else if (a === "previa") { escolhePrevia(b.dataset.k); return atualizaRPG(); }
   else if (a === "cancPrevia") { previa = null; aplicaTema(); return atualizaRPG(); }
-  else if (a === "usarPers") { const e = estado(); sv("mra-personagem", e.k); sv("mra-acento", e.c); if (e.k === "rainha") sv("mra-cor-rainha", e.c); previa = null; aplicaTema(); const d = $("#classe"); if (d && d.open) d.close(); render(); aviso("Personagem salvo"); return; }
+  else if (a === "usarPers") { const e = estado(); sv("mra-personagem", e.k); sv("mra-acento", e.c); if (PERSONALIZA(e.k)) sv("mra-cor-" + e.k, e.c); previa = null; aplicaTema(); const d = $("#classe"); if (d && d.open) d.close(); render(); aviso("Personagem salvo"); return; }
   else if (a === "emoji") { const i = $("#df [name=ico]"); if (i) i.value = b.dataset.e; const L = $("#df .emo-lista"); if (L) L.querySelectorAll(".emo").forEach(x => x.classList.toggle("on", x === b)); return; }
   else if (a === "emoMais") { const L = $("#emoL"); if (L) L.innerHTML = emojiBotoes(); return; }
   else if (a === "editDash") { V.edDash = !V.edDash; return render(); }
@@ -2456,7 +2505,6 @@ document.addEventListener("click", e => {
   else if (a === "menuSobe" || a === "menuDesce") { const o = menuOrdem(), i = o.indexOf(b.dataset.k), j = a === "menuSobe" ? i - 1 : i + 1; if (i < 0 || j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; sv("mra-ordem-menu", JSON.stringify(o)); return render(); }
   else if (a === "menuPadrao") { sv("mra-ordem-menu", ""); return render(); }
   else if (a === "ladoArr") { sv("mra-lado", b.dataset.c); return render(); }
-  else if (a === "copiaDrive") return copiaDrive(false);
   else if (a === "idioma") { sv("mra-lang", idioma() === "en" ? "pt" : "en"); render(); }
   else if (a === "rapido") return formTx(b.dataset.t);
   else if (a === "estFiltro") V.ec = id;
@@ -2471,17 +2519,18 @@ document.addEventListener("click", e => {
     if (!confirm(n ? `Esta categoria tem ${n} item(ns). Eles também serão excluídos. Continuar?` : "Excluir esta categoria?")) return;
     const antes = fotoDados(1); S.estoque = S.estoque.filter(i => i.cat !== id); S.estCats = S.estCats.filter(c => c.id !== id); if (V.ec === id) V.ec = 0; save(); desfazer("Categoria excluída", antes);
   }
+  else if (a === "ocultaAvisoVenc") { sv("mra-aviso-dia", new Date().toDateString()); return render(); }
+  else if (a === "planoPro") { ppTexto = ""; desenhaPlanoPro(); $("#planoPro").showModal(); }
+  else if (a === "assinarPro") return iniciaAssinatura();
+    else if (a === "verificarPago") return verificaAgora();
+  else if (a === "entrarPro") { $("#planoPro").close(); return conectar(); }
   else if (a === "instalar") return instalar();
   else if (a === "semInstalar") sv("mra-sem-instalar", String(Date.now()));
   else if (a === "nome") return perguntarNome();
   else if (a === "conectar") return conectar();
   else if (a === "desc") return desconectar();
-  else if (a === "exp") {
-    if (!GD.on) return soPago();
-    const u = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: "application/json" })), l = document.createElement("a");
-    l.href = u; l.download = "MRA FINANCE " + hoje() + ".json"; l.click(); URL.revokeObjectURL(u); return;
-  }
-  else if (a === "imp") return GD.on ? $("#arq").click() : soPago();
+  else if (a === "exp") return exportaExcel();
+    else if (a === "imp") return GD.on ? $("#arq").click() : soPago();
   else if (a === "olho") { const o = document.body.classList.toggle("oculto"); try { localStorage.setItem("mra-oculto", o ? "1" : "0"); } catch (x) { } return; }
   render();
 });
@@ -2959,6 +3008,69 @@ function arrastoFim() {
 }
 addEventListener("pointerup", arrastoFim);
 addEventListener("pointercancel", arrastoFim);
+/* ---------- plano / Pro: status, recursos, backup e sincronização, upgrade ---------- */
+let ppTexto = "";
+const dataPT = ms => new Date(+ms).toLocaleDateString("pt-BR");
+function statusPlano() {
+  if (trialAtivo()) return { tom: "teste", titulo: "Teste grátis", detalhe: "Restam " + tempoTrial() + " de teste. Para continuar depois do teste, assine o Pro e entre com o Google." };
+  if (GD.on && !PAGAMENTO_API) return { tom: "pro", titulo: "Pro (modo de teste)", detalhe: "A confirmação de pagamento ainda não está configurada, então qualquer conta Google recebe o acesso Pro. Isso precisa ser corrigido antes de cobrar." };
+  if (GD.on && pagoValido()) return { tom: "pro", titulo: "Pro ativo", detalhe: "Assinatura confirmada até " + dataPT(lg("mra-pago-ate")) + ". Sincronização e backup liberados." };
+  if (GD.on) return { tom: "pendente", titulo: "Pro não confirmado", detalhe: "Você entrou com o Google, mas não encontramos uma assinatura ativa para esta conta." };
+  if (trialEstado() === "fim") return { tom: "fim", titulo: "Teste encerrado", detalhe: "Assine o Pro e entre com o Google para continuar usando o app." };
+  return { tom: "gratis", titulo: "Gratuito", detalhe: "Você usa o app sem login e os dados ficam neste aparelho. Sem sincronização nem backup." };
+}
+const RECURSOS = [
+  ["Lançamentos, cartão e análises", "Sim", "Sim"],
+  ["Tempo de uso", "1 hora", "Sem limite"],
+  ["Sincronização entre aparelhos (Google Drive)", "Não", "Sim"],
+  ["Backup: exportar planilha Excel", "Não", "Sim"],
+  ["Backup: importar arquivo de backup (.json)", "Não", "Sim"],
+  ["Carteira de FIIs com preço automático", "Não", "Sim"],
+  ["Dados guardados na sua conta Google Drive", "Não", "Sim"]
+];
+const simNao = v => v === "Sim" ? "✓" : v === "Não" ? "—" : v;
+function planoBox() {
+  const st = statusPlano();
+  return `<div class="box plano-box"><h2>Plano</h2><div class="pp-st ${st.tom}"><span class="pp-dot"></span><b>${st.titulo}</b></div><p class="sub">${st.detalhe}</p><div class="tools"><button class="btn" data-a="planoPro">Plano / Pro</button></div></div>`;
+}
+function desenhaPlanoPro() {
+  const d = $("#planoPro"); if (!d) return;
+  const st = statusPlano();
+  const linhas = RECURSOS.map(([r, t, p]) => `<tr><td>${r}</td><td class="pp-c">${simNao(t)}</td><td class="pp-c pro">${simNao(p)}</td></tr>`).join("");
+  d.innerHTML = `<h2 id="ppt">Plano / Pro</h2>
+  <div class="pp-st ${st.tom}"><span class="pp-dot"></span><b>${st.titulo}</b></div><p class="sub">${st.detalhe}</p>
+  <div class="pp-tabwrap"><table class="pp-tab"><thead><tr><th>Recurso</th><th class="pp-c">Teste</th><th class="pp-c pro">Pro</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <div class="lg-ad"><span class="lg-ad-t">Plano anual</span><div class="lg-preco"><b>R$ 30</b><span>/ano</span></div><p class="lg-mes">Renovação anual · equivale a R$ 2,50 por mês</p><button type="button" class="btn lg-cta" data-a="assinarPro">Assinar Pro por R$ 30 por ano</button>${ppLink ? `<a class="btn lg-cta" href="${esc(ppLink)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px">Abrir pagamento</a>` : ""}</div>
+  <div class="tools pp-acoes">${GD.on ? "" : '<button type="button" class="ghost" data-a="entrarPro">Entrar com o Google</button>'}<button type="button" class="ghost" data-a="verificarPago">Já paguei: verificar</button></div>
+  <p class="sub pp-msg" id="ppMsg">${esc(ppTexto)}</p>
+  <div class="fim"><button type="button" class="ok" onclick="$('#planoPro').close()">Fechar</button></div>`;
+}
+let ppLink = "";
+/* pede ao servidor um link de pagamento ligado a esta conta Google e mostra o botão "Abrir pagamento" */
+async function iniciaAssinatura() {
+  if (!PAGAMENTO_API) { ppTexto = "O pagamento ainda não está configurado."; ppLink = ""; return desenhaPlanoPro(); }
+  ppTexto = "Gerando seu link de pagamento…"; ppLink = ""; desenhaPlanoPro();
+  try {
+    if (!tokOk()) await token(false);
+    const r = await fetch(PAGAMENTO_API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ acao: "checkout", token: GD.tok }), cache: "no-store" });
+    const j = await r.json();
+    if (!j.url) throw new Error(j.erro || "sem link");
+    ppLink = j.url;
+    ppTexto = "Toque em Abrir pagamento. Depois de pagar, volte aqui e toque em Já paguei: verificar.";
+  } catch (e) {
+    ppLink = "";
+    ppTexto = "Não foi possível gerar o pagamento agora. Entre com o Google e tente de novo.";
+  }
+  desenhaPlanoPro();
+}
+async function verificaAgora() {
+  if (!PAGAMENTO_API) { ppTexto = "A confirmação de pagamento ainda não está configurada, então não há o que verificar."; return desenhaPlanoPro(); }
+  if (!GD.on) { ppTexto = "Entre com o Google primeiro para verificar a assinatura desta conta."; return desenhaPlanoPro(); }
+  ppTexto = "Verificando…"; desenhaPlanoPro();
+  try { const ok = await verificaPagamento(); ppTexto = ok ? "Assinatura confirmada." : "Não encontramos uma assinatura ativa nesta conta."; }
+  catch (e) { ppTexto = "Não foi possível verificar agora. Tente de novo em instantes."; }
+  desenhaPlanoPro(); render();
+}
 /* ---------- meta, simulador e cartão ---------- */
 /* médias dos últimos 3 meses, sem cartão */
 function fluxo() {
